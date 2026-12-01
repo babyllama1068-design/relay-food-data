@@ -1,6 +1,6 @@
 # Relay's food copy
 
-Builds a cleaned list of UK foods for Relay's offline food logging, every Saturday at 05:00 UTC (or with **Actions → Weekly food copy → Run workflow**), and publishes it to Hugging Face at [Killerfuzzball/relay-food-uk](https://huggingface.co/datasets/Killerfuzzball/relay-food-uk).
+Builds a cleaned list of UK foods for Relay's offline food logging, every Saturday at 05:17 UTC (or with **Actions → Weekly food copy → Run workflow**), and publishes it to Hugging Face at [Killerfuzzball/relay-food-uk](https://huggingface.co/datasets/Killerfuzzball/relay-food-uk).
 
 This repo is public only so its GitHub Actions minutes are free. It holds no secrets (the Hugging Face key is an Actions secret) and no documentation beyond this note: how it works, how to run it and what the checks are live with Relay's own docs.
 

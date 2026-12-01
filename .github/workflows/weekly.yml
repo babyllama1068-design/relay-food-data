@@ -2,7 +2,9 @@ name: Weekly food copy
 
 on:
   schedule:
-    - cron: "0 5 * * 6"   # Saturdays, 05:00 UTC (5 or 6 am in London)
+    # Saturdays, 05:17 UTC (5 or 6 am in London). Off the hour, as GitHub delays scheduled runs at busy times, and
+    # on the hour it started about 8 hours late (21 and 28 Nov 2026).
+    - cron: "17 5 * * 6"
   workflow_dispatch:       # the Run workflow button: build one now
 
 permissions:
@@ -17,8 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # Pinned to exact commits, so a moved tag can't change what runs here (as the main repo's CI). Both run on
+      # Node 24; the v4 and v5 they replace ran on Node 20, which GitHub is retiring.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
