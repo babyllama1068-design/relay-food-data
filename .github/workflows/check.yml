@@ -1,0 +1,31 @@
+name: Food copy check
+
+# Every day: is the newest food copy on Hugging Face under 9 days old? If not, this run fails and GitHub emails the
+# owner, as it does when the Saturday run fails. It catches what that run can't report itself: GitHub skipping or
+# switching off the schedule, or Hugging Face not having the new copy (the owner's ask, 1 Dec 2026). One email a day
+# until a new copy is published.
+on:
+  schedule:
+    - cron: "23 7 * * *"   # daily, 07:23 UTC (off the hour, which GitHub delays least)
+  workflow_dispatch:       # the Run workflow button: check now
+
+permissions: {}            # reads a public file; needs nothing from the repo
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Is the newest copy under 9 days old?
+        run: |
+          set -euo pipefail
+          if ! json=$(curl -sSfL --retry 3 https://huggingface.co/datasets/Killerfuzzball/relay-food-uk/resolve/main/latest.json); then
+            echo "::error::Couldn't read latest.json from Hugging Face, so the food copy can't be checked."; exit 1
+          fi
+          version=$(printf '%s' "$json" | python3 -c "import json,sys; print(json.load(sys.stdin)['version'])")
+          age=$(( ( $(date -u +%s) - $(date -u -d "$version" +%s) ) / 86400 ))
+          echo "Newest food copy: $version, $age days old."
+          if [ "$age" -gt 8 ]; then
+            echo "::error::The newest food copy on Hugging Face is from $version, $age days ago. The Saturday run has failed or stopped: see Actions, then Weekly food copy."
+            exit 1
+          fi
