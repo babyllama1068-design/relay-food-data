@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "version": "2026-12-19",
-  "file": "relay-food-uk-2026-12-19.sqlite.gz",
-  "sha256": "736a316000109ff5fd157c41dfdf3112ed5777d300bf06a3dc4586c49eec472b",
-  "size": 11805999,
-  "unpacked_size": 25219072,
-  "off_products": 144254,
+  "version": "2026-12-26",
+  "file": "relay-food-uk-2026-12-26.sqlite.gz",
+  "sha256": "290c3da145578d1b3a266d375b647e57b00a3c62ce8bb378f78941baac548fa0",
+  "size": 11836094,
+  "unpacked_size": 25288704,
+  "off_products": 144576,
   "cofid_foods": 2849,
   "credits": "Branded products: Open Food Facts (openfoodfacts.org), Open Database Licence (ODbL). Plain foods: McCance and Widdowson's Composition of Foods Integrated Dataset 2021 (UKHSA, OHID), Crown copyright, Open Government Licence v3.0."
 }
